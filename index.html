@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock SAP | Business Partner</title>
+<link rel="stylesheet" href="style.css"></head><body><header><strong>◈ Mock SAP <span style="font-weight:normal;font-size:14px">| Business Partner</span></strong><span class="badge">SIMULATION ONLY</span></header>
+<main><h1>Business Partner Management</h1><p class="subtitle">Vendor onboarding demonstration for UiPath automation. No SAP system is connected.</p>
+<div class="nav"><button type="button" id="createTab" class="active">Create Vendor</button><button type="button" id="listTab">Vendor Master List</button></div>
+<section id="createView" class="panel"><h2>Create Business Partner</h2><p class="muted">Fields marked * are required. Use fictional test data only.</p><form id="vendorForm" novalidate><div class="grid">
+<div><label for="vendorName">Vendor Name *</label><input id="vendorName" name="vendorName" autocomplete="off"></div>
+<div><label for="country">Country *</label><select id="country" name="country"><option value="">Select country</option><option>India</option><option>UAE</option><option>USA</option><option>UK</option><option>Germany</option><option>Other</option></select></div>
+<div><label for="taxId">Tax ID *</label><input id="taxId" name="taxId" autocomplete="off"></div>
+<div><label for="bankAccount">Bank Account *</label><input id="bankAccount" name="bankAccount" autocomplete="off"></div>
+</div><div class="actions"><button id="saveVendor" class="primary" type="submit">Save Vendor</button><button id="clearForm" class="secondary" type="button">Clear</button></div></form><div id="resultMessage" role="status" aria-live="polite" class="message"></div></section>
+<section id="listView" class="panel hidden"><h2>Vendor Master List</h2><label for="search">Search by vendor name, Tax ID or Vendor ID</label><input id="search" placeholder="Search vendors"><div class="tablewrap"><table><thead><tr><th>Vendor ID</th><th>Vendor Name</th><th>Country</th><th>Tax ID</th><th>Bank Account</th><th>Created On</th></tr></thead><tbody id="vendorRows"></tbody></table></div><p id="recordCount" class="muted"></p></section>
+</main><script src="script.js"></script></body></html>

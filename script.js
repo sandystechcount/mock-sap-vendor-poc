@@ -1,0 +1,14 @@
+
+(function(){'use strict';
+const KEY='mocksap_vendors_v1';const $=id=>document.getElementById(id);
+function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+function show(view){const creating=view==='create';$('createView').classList.toggle('hidden',!creating);$('listView').classList.toggle('hidden',creating);$('createTab').classList.toggle('active',creating);$('listTab').classList.toggle('active',!creating);if(!creating)render()}
+function message(text,ok){const el=$('resultMessage');el.textContent=text;el.className='message '+(ok?'success':'error');el.dataset.status=ok?'Created':'Error'}
+function mask(value){return value.length<=4?'****':'****'+value.slice(-4)}
+function render(){const q=$('search').value.trim().toUpperCase();const rows=read().filter(v=>[v.id,v.name,v.tax].some(x=>x.toUpperCase().includes(q)));const tbody=$('vendorRows');tbody.replaceChildren();rows.forEach(v=>{const tr=document.createElement('tr');[v.id,v.name,v.country,v.tax,mask(v.bank),v.created].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.appendChild(td)});tbody.appendChild(tr)});$('recordCount').textContent=rows.length+' record(s) shown'}
+$('createTab').addEventListener('click',()=>show('create'));$('listTab').addEventListener('click',()=>show('list'));$('search').addEventListener('input',render);
+$('clearForm').addEventListener('click',()=>{$('vendorForm').reset();$('resultMessage').className='message';$('resultMessage').textContent='';$('vendorName').focus()});
+$('vendorForm').addEventListener('submit',event=>{event.preventDefault();const name=$('vendorName').value.trim(),country=$('country').value,tax=$('taxId').value.trim().toUpperCase(),bank=$('bankAccount').value.trim();const errors=[];if(!name)errors.push('Vendor Name is required.');if(!country)errors.push('Country is required.');if(!tax)errors.push('Tax ID is required.');if(!/^[a-zA-Z0-9]{6,34}$/.test(bank))errors.push('Bank Account must be 6–34 alphanumeric characters.');if(errors.length){message('Validation Failed:\n'+errors.join('\n'),false);return}const vendors=read();if(vendors.some(v=>v.tax===tax)){message('Duplicate: A vendor with Tax ID '+tax+' already exists.',false);$('resultMessage').dataset.status='Duplicate';return}
+const next=Math.max(10000,...vendors.map(v=>Number(v.id.replace(/^SIM/,''))||10000))+1;const id='SIM'+next;vendors.push({id,name,country,tax,bank,created:new Date().toLocaleString()});try{localStorage.setItem(KEY,JSON.stringify(vendors));if(!read().some(v=>v.id===id))throw Error('Save verification failed');message('Created: Vendor saved successfully.\nSimulated Vendor ID: '+id,true);$('resultMessage').dataset.vendorId=id;$('vendorForm').reset()}catch(e){message('Failed: Could not save vendor in browser storage. Check browser settings or storage capacity.',false)}});
+})();
+
